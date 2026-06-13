@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bouquet by CtKayo</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Dancing+Script:wght@700&display=swap');
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+body { background: #fff5f7; overflow-x: hidden; }
+.flower-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; overflow: hidden; }
+.flower { position: absolute; font-size: 30px; opacity: 0.12; animation: float 15s infinite ease-in-out; }
+@keyframes float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-100px) rotate(180deg); } }
+.intro { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 9999; transition: all 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); gap: 25px; }
+.intro.hide { opacity: 0; filter: blur(25px) brightness(1.3); transform: scale(1.15); pointer-events: none; }
+.intro-img { width: 190px; height: 190px; border-radius: 50%; object-fit: cover; border: 6px solid white; box-shadow: 0 10px 40px rgba(255,105,180,0.5); opacity: 0; transform: scale(0.5); animation: popIn 1s forwards 1.2s; }
+@keyframes popIn { to { opacity: 1; transform: scale(1); } }
+.intro-text { color: white; font-size: 52px; font-weight: 700; text-align: center; opacity: 0; transform: translateY(40px); animation: fadeUp 1s forwards; text-shadow: 0 4px 25px rgba(255,105,180,0.5); }
+.intro-text:nth-child(2) { animation-delay: 0.5s; font-family: 'Dancing Script', cursive; }
+.intro-text:nth-child(4) { animation-delay: 2.5s; font-size: 22px; font-weight: 400; }
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+.petal { position: absolute; font-size: 25px; animation: fall 2s ease-in forwards; }
+@keyframes fall { 0% { transform: translateY(-100px) rotate(0deg); opacity: 1; } 100% { transform: translateY(100vh) rotate(360deg); opacity: 0; } }
+.main-content { opacity: 0; transition: opacity 1.2s ease 0.8s; position: relative; z-index: 1; }
+.main-content.show { opacity: 1; }
+.header { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); text-align: center; padding: 40px 20px; border-bottom: 4px solid #ffd6e8; box-shadow: 0 8px 32px rgba(255,105,180,0.15); }
+.header-img { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; border: 4px solid #ff6b9d; margin-bottom: 15px; box-shadow: 0 5px 20px rgba(233,30,99,0.3); }
+.header h1 { font-family: 'Dancing Script', cursive; font-size: 42px; color: #e91e63; margin-bottom: 8px; }
+.header p { font-size: 15px; color: #666; margin-bottom: 12px; }
+.btn-location { display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; background: #fff0f5; color: #e91e63; border: 2px solid #ff6b9d; border-radius: 25px; font-size: 13px; font-weight: 600; text-decoration: none; transition: all 0.3s; }
+.btn-location:hover { background: #ff6b9d; color: white; transform: scale(1.05); }
+.nota { max-width: 800px; margin: 30px auto 0; padding: 15px 20px; background: #fff0f5; border-left: 4px solid #ff6b9d; border-radius: 10px; color: #d81b60; font-size: 14px; font-weight: 600; text-align: center; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; max-width: 1200px; margin: 30px auto 50px; padding: 0 20px; }
+.card { background: rgba(255,255,255,0.98); border-radius: 25px; overflow: hidden; box-shadow: 0 8px 25px rgba(255,105,180,0.15); border: 2px solid #ffe0ee; transition: all 0.4s; }
+.card:hover { transform: translateY(-8px); box-shadow: 0 15px 35px rgba(233,30,99,0.25); border-color: #ff6b9d; }
+.card img { width: 100%; height: 250px; object-fit: cover; border-bottom: 3px solid #ffd6e8; }
+.card-body { padding: 18px; text-align: center; }
+.card-body h3 { font-size: 19px; color: #e91e63; margin-bottom: 8px; font-weight: 600; }
+.card-body p { font-size: 13px; color: #777; margin-bottom: 15px; min-height: 35px; }
+.harga { font-size: 18px; font-weight: bold; color: #ff6b9d; margin-bottom: 15px; }
+.btn-wa { width: 100%; padding: 14px; background: linear-gradient(135deg, #ff6b9d 0%, #e91e63 100%); color: white; border: none; border-radius: 12px; font-size: 16px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.3s; letter-spacing: 1px; }
+.btn-wa:hover { background: linear-gradient(135deg, #e91e63 0%, #c2185b 100%); transform: scale(1.03); }
+.owner-card { border: 3px solid #ff6b9d; background: linear-gradient(135deg, #fff5f7 0%, #ffe0ee 100%); }
+.owner-badge { position: absolute; top: 15px; right: 15px; background: #e91e63; color: white; padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: bold; }
+.catalog-section { text-align: center; margin: 60px 20px 40px; padding: 40px 20px; background: linear-gradient(135deg, #fff0f5 0%, #ffe0ee 100%); border-radius: 30px; border: 3px dashed #ff6b9d; }
+.catalog-section h2 { font-family: 'Dancing Script', cursive; font-size: 36px; color: #e91e63; margin-bottom: 15px; }
+.catalog-section p { font-size: 18px; color: #666; margin-bottom: 25px; font-weight: 600; }
+.btn-catalog { display: inline-block; padding: 18px 40px; background: linear-gradient(135deg, #25D366 0%, #128C7E 100%); color: white; text-decoration: none; border-radius: 50px; font-size: 18px; font-weight: 700; box-shadow: 0 8px 25px rgba(37,211,102,0.4); transition: all 0.3s; }
+.btn-catalog:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 12px 35px rgba(37,211,102,0.6); }
+.location-section { max-width: 1200px; margin: 60px auto; padding: 0 20px; }
+.location-box { background: rgba(255,255,255,0.98); border-radius: 25px; padding: 30px; box-shadow: 0 8px 25px rgba(255,105,180,0.15); border: 2px solid #ffe0ee; text-align: center; }
+.location-box h2 { font-family: 'Dancing Script', cursive; font-size: 32px; color: #e91e63; margin-bottom: 15px; }
+.location-box p { font-size: 16px; color: #555; margin-bottom: 20px; line-height: 1.8; }
+.location-box iframe { width: 100%; height: 350px; border: 0; border-radius: 20px; margin-bottom: 20px; }
+.btn-map { display: inline-flex; align-items: center; gap: 8px; padding: 14px 30px; background: linear-gradient(135deg, #4285F4 0%, #34A853 100%); color: white; text-decoration: none; border-radius: 12px; font-size: 16px; font-weight: bold; transition: all 0.3s; }
+.btn-map:hover { transform: scale(1.05); box-shadow: 0 8px 20px rgba(66,133,244,0.4); }
+.footer { text-align: center; padding: 35px; color: white; font-size: 15px; background: linear-gradient(135deg, #ff6b9d 0%, #e91e63 100%); margin-top: 40px; }
+</style>
+</head>
+<body>
+
+<div class="flower-bg">
+  <div class="flower" style="left:10%; top:20%; animation-delay:0s;">🌸</div>
+  <div class="flower" style="left:80%; top:30%; animation-delay:3s;">🌷</div>
+  <div class="flower" style="left:15%; top:70%; animation-delay:6s;">🌹</div>
+  <div class="flower" style="left:85%; top:75%; animation-delay:9s;">💐</div>
+  <div class="flower" style="left:50%; top:10%; animation-delay:1s;">🌺</div>
+</div>
+
+<div class="intro" id="intro">
+  <div id="petals"></div>
+  <div class="intro-text">SELAMAT DATANG!</div>
+  <img src="https://files.catbox.moe/pducmf.jpg" alt="Bouquet CtKayo" class="intro-img">
+  <div class="intro-text">KE BOUQUET BY CTKAYO</div>
+</div>
+
+<div class="main-content" id="main">
+  <div class="header">
+    <img src="https://files.catbox.moe/pducmf.jpg" alt="Bouquet CtKayo" class="header-img">
+    <h1>Bouquet by CtKayo</h1>
+    <p>Bouquet Custom Untuk Setiap Majlis</p>
+    <a href="https://www.google.com/maps/search/?api=1&query=No+29+Lorong+Melor+2%2F3+Bandar+Baru+Kuala+Selangor" target="_blank" class="btn-location">
+      📍 Ni location kedai
+    </a>
+  </div>
+
+  <div class="nota">
+    📌 Semua produk disini hanya setengah. PM CtKayo untuk maklumat lebih lanjut
+  </div>
+
+  <div class="grid">
+    <div class="card owner-card" style="position:relative;">
+      <span class="owner-badge">OWNER</span>
+      <img src="https://files.catbox.moe/pducmf.jpg" alt="CtKayo">
+      <div class="card-body">
+        <h3>CtKayo</h3>
+        <p>Owner & Bouquet Designer<br>Click untuk terus chat dengan saya</p>
+        <button class="btn-wa" onclick="orderWA('CtKayo Owner')">💬 PM CTKAYO NOW</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://files.catbox.moe/m4nkab.jpg" alt="Basket Fruit">
+      <div class="card-body">
+        <h3>Basket Fruit Bouquet</h3>
+        <p>Bakulan buah fresh + hiasan cantik</p>
+        <div class="harga">Harga: RM 89</div>
+        <button class="btn-wa" onclick="orderWA('Basket Fruit Bouquet')">💬 PM CTKAYO NOW</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://files.catbox.moe/i4fhx2.jpg" alt="Konvo Bear">
+      <div class="card-body">
+        <h3>Konvo Bear Bouquet</h3>
+        <p>Boneka bear + bunga untuk graduan</p>
+        <div class="harga">Harga: RM 98.50</div>
+        <button class="btn-wa" onclick="orderWA('Konvo Bear Bouquet')">💬 PM CTKAYO NOW</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://files.catbox.moe/fv9u56.jpg" alt="Lily Rose Fero">
+      <div class="card-body">
+        <h3>Bouquet Lily, Rose & Fero</h3>
+        <p>Mix bunga premium, wangi semerbak</p>
+        <div class="harga">Harga: RM 100</div>
+        <button class="btn-wa" onclick="orderWA('Bouquet Lily Rose Fero')">💬 PM CTKAYO NOW</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://files.catbox.moe/tnppz2.jpg" alt="Kawat Coklat">
+      <div class="card-body">
+        <h3>Bouquet Kawat & Coklat</h3>
+        <p>Bunga kawat + coklat, tahan lama</p>
+        <div class="harga">Harga: RM 80</div>
+        <button class="btn-wa" onclick="orderWA('Bouquet Kawat Coklat')">💬 PM CTKAYO NOW</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://files.catbox.moe/e1dvlz.jpg" alt="Rose Soap">
+      <div class="card-body">
+        <h3>Bouquet Rose Soap</h3>
+        <p>Bunga sabun wangi, boleh simpan lama</p>
+        <div class="harga">Harga: RM 65</div>
+        <button class="btn-wa" onclick="orderWA('Bouquet Rose Soap')">💬 PM CTKAYO NOW</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION MAP BARU TAMBAH SINI -->
+  <div class="location-section">
+    <div class="location-box">
+      <h2>📍 Lokasi Pickup & COD</h2>
+      <p>
+        No 29<br>
+        Lorong Melor<br>
+        2/3<br>
+        Bandar Baru Kuala Selangor
+      </p>
+      <iframe 
+        src="https://www.google.com/maps?q=No+29+Lorong+Melor+2%2F3+Bandar+Baru+Kuala+Selangor&output=embed" 
+        allowfullscreen="" 
+        loading="lazy">
+      </iframe>
+      <a href="https://maps.google.com/?q=No+29+Lorong+Melor+2%2F3+Bandar+Baru+Kuala+Selangor" target="_blank" class="btn-map">
+        🧭 Buka Waze / Google Maps
+      </a>
+    </div>
+  </div>
+
+  <div class="catalog-section">
+    <h2>LIHAT BANYAK LAGI ⬇️</h2>
+    <p>(Catalog)</p>
+    <a href="https://wa.me/c/60196015066" target="_blank" class="btn-catalog">
+      📱 Buka Catalog WhatsApp Penuh
+    </a>
+  </div>
+
+  <div class="footer">
+    📞 019-6015066<br>
+    Custom ikut bajet & tema | BOUQUET BY CTKAYO
+  </div>
+</div>
+
+<script>
+setTimeout(() => {
+  let petals = document.getElementById('petals');
+  for(let i=0; i<20; i++) {
+    let span = document.createElement('span');
+    span.className = 'petal';
+    span.innerHTML = ['🌸','🌷','🌹','💐'][Math.floor(Math.random()*4)];
+    span.style.left = Math.random() * 100 + '%';
+    span.style.animationDelay = Math.random() * 0.5 + 's';
+    petals.appendChild(span);
+  }
+  document.getElementById('intro').classList.add('hide');
+  document.getElementById('main').classList.add('show');
+  document.body.style.overflow = 'auto';
+}, 5200);
+
+function orderWA(nama) {
+  let no = "60196015066";
+  let msg = `Assalamualaikum CtKayo, saya nak tanya detail untuk *${nama}*.`;
+  window.open(`https://wa.me/${no}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+</script>
+
+</body>
+</html>
